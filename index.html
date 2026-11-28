@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nisad AI Creator Agent</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f0f1a;color:white}
+header{background:#6c5ce7;padding:16px;text-align:center}
+header h1{margin:0;font-size:22px}
+header p{margin:5px 0 0;opacity:.8;font-size:13px}
+.grid{padding:14px;display:grid;gap:12px}
+.card{background:#1e1e35;border:1px solid #333;padding:14px;border-radius:16px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{font-size:13px;opacity:.8;margin:0 0 10px;line-height:1.5}
+.badge{font-size:11px;background:#00b894;padding:3px 8px;border-radius:20px}
+.btn{width:100%;background:#6c5ce7;color:white;border:none;padding:11px;border-radius:10px;font-weight:bold;margin-top:4px}
+.btn2{background:#00b894}
+.btn3{background:#e17055}
+.result{background:#0f0f1a;padding:10px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:10px;display:none}
+input,select{width:100%;padding:11px;border-radius:10px;border:none;margin:8px 0;box-sizing:border-box}
+#approval{border:2px solid #fdcb6e}
+</style>
+</head>
+<body>
+<header>
+<h1>🤖 Nisad AI Creator Agent</h1>
+<p>তোমার ৫টা AI এজেন্ট - একাই পুরা চ্যানেল চালাবে</p>
+</header>
+<div style="padding:14px">
+<label>🎯 তোমার Niche লিখো:</label>
+<input id="niche" value="Tech + Motivation">
+</div>
+<div class="grid">
+<div class="card"><h3>🔍 ১. Researcher Agent</h3><p>তোমার নিসে ভাইরাল কনটেন্ট খুঁজবে</p><button class="btn" onclick="research()">🔍 Research করো</button><div id="r1" class="result"></div></div>
+<div class="card"><h3>📊 ২. Competitor Analysis Agent</h3><p>প্রতিদিন Social Media Analysis করবে</p><button class="btn" onclick="competitor()">📊 Analysis করো</button><div id="r2" class="result"></div></div>
+<div class="card"><h3>🎬 ৩. Video Generator Agent</h3><p>প্রতিদিন ভিডিও বানাবে</p><button class="btn" onclick="gen()">🎬 ভিডিও বানাও</button><div id="r3" class="result"></div></div>
+<div class="card"><h3>✂️ ৪. Video Editing Agent</h3><p>প্রফেশনাল ভাবে Editing করবে</p><button class="btn" onclick="edit()">✂️ Edit করো</button><div id="r4" class="result"></div></div>
+<div class="card" id="approval"><h3>✅ ৫. Approval Agent</h3><p>তোমার Permission নিয়ে Upload করবে</p><select id="time"><option>আজ রাত ৮টা - YouTube</option><option>কাল সকাল ১০টা - Facebook</option><option>আজ বিকাল ৫টা - TikTok</option></select><button class="btn btn2" onclick="approve()">✅ হ্যাঁ, Upload করো</button><button class="btn btn3" onclick="reject()">❌ না, পরে করো</button><div id="r5" class="result"></div></div>
+</div>
+<script>
+function getNiche(){return document.getElementById('niche').value||'Tech'}
+function show(id,html){let e=document.getElementById(id);e.style.display='block';e.innerHTML=html}
+function research(){show('r1','🔍 <b>'+getNiche()+'</b> নিসে ভাইরাল টপিক:<br>✅ টপিক ১: ১ দিনে ১ লাখ ভিউ কিভাবে?<br>✅ টপিক ২: এই ৩টা ভুল করলে চ্যানেল শেষ!<br>✅ টপিক ৩: USA-তে এই ভিডিও চলতেছে')}
+function competitor(){show('r2','📊 Analysis শেষ!<br>📈 YouTube: 12টা ভিডিও ভাইরাল<br>📈 TikTok: 8টা ভিডিও 1M+ ভিউ<br>🔥 সেরা Competitor: 2.5M ভিউ')}
+function gen(){show('r3','🎬 আজকের ভিডিও Script তৈরি!<br><b>Title:</b> '+getNiche()+' নিয়ে এই ভুলটা করো না!<br><b>Hook:</b> ভাই, এই ভুলটা করলে চ্যানেল শেষ!')}
+function edit(){show('r4','✂️ Editing শেষ!<br>✅ Auto Cut<br>✅ Subtitle বাংলা + English<br>✅ Thumbnail রেডি<br>🎉 Approval Agent-এর কাছে পাঠানো হইছে')}
+function approve(){let t=document.getElementById('time').value;show('r5','✅ Approved!<br>📅 Schedule: '+t+'-তে Upload হবে<br>🚀 Upload Queue-তে চলে গেছে!')}
+function reject(){show('r5','❌ Hold করা হইছে। তুমি যখন বলবা তখন করবো।')}
+</script>
+</body>
+</html>
